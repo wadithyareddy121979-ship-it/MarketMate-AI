@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MarketMate AI - Smart Marketing Assistant for Small Businesses">
+    <title>MarketMate AI | Smart Marketing Assistant</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<header class="top-header">
+    <div class="brand">
+        <span class="brand-icon">M</span>
+        <div>
+            <h2>MarketMate <span>AI</span></h2>
+            <p>Smart Marketing Assistant</p>
+        </div>
+    </div>
+
+    <div class="header-label">Business Growth Platform</div>
+</header>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <h3>MAIN MENU</h3>
+
+        <a href="#dashboard">⌂ Dashboard</a>
+        <a href="#business">▣ Business Profile</a>
+        <a href="#products">▤ Products & Services</a>
+        <a href="#generator">✦ AI Content Generator</a>
+        <a href="#campaigns">◈ Campaign Planner</a>
+        <a href="#customers">♧ Customer Groups</a>
+        <a href="#offers">％ Offers & Discounts</a>
+        <a href="#analytics">▥ Analytics</a>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <div class="welcome">
+                <div>
+                    <p class="eyebrow">YOUR BUSINESS ASSISTANT</p>
+                    <h1>Welcome to MarketMate AI</h1>
+                    <p>Grow your business with smarter marketing.</p>
+                </div>
+                <span class="welcome-icon">✦</span>
+            </div>
+
+            <h2 class="section-heading">Business Overview</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Business Profile</span>
+                    <h2 id="businessStatus">Not Added</h2>
+                    <small>Your business information</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Total Products</span>
+                    <h2 id="productCount">0</h2>
+                    <small>Products registered</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Campaigns</span>
+                    <h2 id="campaignCount">0</h2>
+                    <small>Campaigns created</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Generated Captions</span>
+                    <h2 id="captionCount">0</h2>
+                    <small>Promotional captions</small>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3>What can MarketMate AI do?</h3>
+                <p>
+                    Create promotional content, plan campaigns,
+                    understand customers and improve your marketing
+                    performance from one platform.
+                </p>
+            </div>
+        </section>
+
+        <!-- BUSINESS PROFILE -->
+        <section id="business" class="content-section">
+            <h2 class="section-heading">Business Profile</h2>
+            <p class="section-description">
+                Enter your business information to get started.
+            </p>
+
+            <div class="form-card">
+                <label for="businessName">Business Name</label>
+                <input id="businessName" type="text"
+                       placeholder="Example: AR Bakery">
+
+                <label for="businessType">Business Type</label>
+                <select id="businessType">
+                    <option value="">Select business type</option>
+                    <option>Bakery</option>
+                    <option>Restaurant</option>
+                    <option>Clothing Store</option>
+                    <option>Grocery Store</option>
+                    <option>Electronics Shop</option>
+                    <option>Café</option>
+                    <option>Home-based Business</option>
+                    <option>Other</option>
+                </select>
+
+                <label for="product">Main Products or Services</label>
+                <textarea id="product"
+                          placeholder="Example: Cakes, breads, pastries"></textarea>
+
+                <label for="businessAudience">Target Audience</label>
+                <input id="businessAudience" type="text"
+                       placeholder="Example: Students, families">
+
+                <button type="button" id="saveProfileBtn">
+                    Save Business Profile
+                </button>
+
+                <p id="profileMessage" class="message"
+                   aria-live="polite"></p>
+
+                <div id="profileResult" class="result-card" hidden></div>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <section id="products" class="content-section">
+            <h2 class="section-heading">Products & Services</h2>
+            <p class="section-description">
+                Add products offered by your business.
+            </p>
+
+            <div class="form-card">
+                <label for="productName">Product Name</label>
+                <input id="productName" type="text"
+                       placeholder="Example: Chocolate Cake">
+
+                <label for="productPrice">Product Price (₹)</label>
+                <input id="productPrice" type="number"
+                       min="0" step="0.01" placeholder="Example: 500">
+
+                <button type="button" id="addProductBtn">
+                    Add Product
+                </button>
+
+                <p id="productMessage" class="message"
+                   aria-live="polite"></p>
+
+                <div id="productList"></div>
+            </div>
+        </section>
+
+        <!-- AI CONTENT -->
+        <section id="generator" class="content-section">
+            <h2 class="section-heading">AI Content Generator</h2>
+            <p class="section-description">
+                Create promotional captions for your products.
+            </p>
+
+            <div class="form-card">
+                <label for="contentProduct">Product Name</label>
+                <input id="contentProduct" type="text"
+                       placeholder="Example: Chocolate Cake">
+
+                <label for="contentStyle">Content Style</label>
+                <select id="contentStyle">
+                    <option value="attractive">Attractive</option>
+                    <option value="professional">Professional</option>
+                    <option value="friendly">Friendly</option>
+                    <option value="festive">Festive</option>
+                </select>
+
+                <label for="contentPlatform">Platform</label>
+                <select id="contentPlatform">
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>WhatsApp</option>
+                </select>
+
+                <button type="button" id="generateCaptionBtn">
+                    Generate Promotional Caption
+                </button>
+
+                <div id="captionResult" class="result-card"
+                     aria-live="polite" hidden>
+                </div>
+            </div>
+        </section>
+
+        <!-- CAMPAIGNS -->
+        <section id="campaigns" class="content-section">
+            <h2 class="section-heading">Campaign Planner</h2>
+            <p class="section-description">
+                Plan promotional activities for your business.
+            </p>
+
+            <div class="form-card">
+                <label for="campaignName">Campaign Name</label>
+                <input id="campaignName" type="text"
+                       placeholder="Example: Weekend Special">
+
+                <label for="campaignGoal">Campaign Goal</label>
+                <select id="campaignGoal">
+                    <option>Increase Sales</option>
+                    <option>Attract New Customers</option>
+                    <option>Promote New Products</option>
+                    <option>Increase Brand Awareness</option>
+                </select>
+
+                <label for="campaignPlatform">Marketing Platform</label>
+                <select id="campaignPlatform">
+                    <option>Instagram</option>
+                    <option>Facebook</option>
+                    <option>WhatsApp</option>
+                    <option>Multiple Platforms</option>
+                </select>
+
+                <button type="button" id="createCampaignBtn">
+                    Create Campaign
+                </button>
+
+                <p id="campaignMessage" class="message"
+                   aria-live="polite"></p>
+
+                <div id="campaignList"></div>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="content-section">
+            <h2 class="section-heading">Customer Groups</h2>
+            <p class="section-description">
+                Understand the different audiences your business
+                can target.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>Students</h3>
+                    <p>Promotions for student customers.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Families</h3>
+                    <p>Products and offers for families.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Young Adults</h3>
+                    <p>Trendy products and digital promotions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Local Customers</h3>
+                    <p>Offers for people in your local area.</p>
+                </div>
+            </div>
+
+            <p class="notice">
+                These are sample audience groups, not predictions
+                based on actual customer data.
+            </p>
+        </section>
+
+        <!-- OFFERS -->
+        <section id="offers" class="content-section">
+            <h2 class="section-heading">Offers & Discounts</h2>
+            <p class="section-description">
+                Explore sample promotional ideas.
+            </p>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>10% OFF</h3>
+                    <p>Introduce a limited promotional discount.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Buy 1 Get 1</h3>
+                    <p>Encourage customers to try selected products.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Combo Offer</h3>
+                    <p>Combine related products into one offer.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>Festival Special</h3>
+                    <p>Create seasonal promotional packages.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="content-section">
+            <h2 class="section-heading">Marketing Analytics</h2>
+            <p class="section-description">
+                View your prototype activity.
+            </p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Products Added</span>
+                    <h2 id="analyticsProducts">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Campaigns Created</span>
+                    <h2 id="analyticsCampaigns">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>Captions Generated</span>
+                    <h2 id="analyticsCaptions">0</h2>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h3>Marketing Improvement</h3>
+                <p id="improvementMessage">
+                    Add products and create campaigns to begin
+                    tracking your prototype activity.
+                </p>
+            </div>
+
+            <p class="notice">
+                These are local prototype activity statistics.
+                They do not represent actual sales, customer reach
+                or social media engagement.
+            </p>
+        </section>
+
+        <footer>
+            <h3>MarketMate AI</h3>
+            <p>Smart Marketing Assistant for Small Businesses</p>
+            <p>© 2026 MarketMate AI</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="./script.js"></script>
+
+</body>
+</html>
