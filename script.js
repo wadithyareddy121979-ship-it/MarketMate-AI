@@ -1,421 +1,579 @@
-"use strict";
 
-// ========================================
+// ==========================================
 // MARKETMATE AI - MAIN JAVASCRIPT
-// ========================================
+// ==========================================
 
-const STORAGE_KEY = "marketMateData";
+const STORAGE_KEY = "marketmate_ai_workspace";
 
-// Default application data
 const defaultData = {
-    business: null,
-    products: [],
-    campaigns: [],
-    captions: []
+  business: {},
+  products: [],
+  campaigns: [],
+  offers: [],
+  contentCount: 0
 };
 
-let appData = loadData();
-
-
-// ========================================
-// 1. STORAGE FUNCTIONS
-// ========================================
+let data = loadData();
 
 function loadData() {
-    try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-
-        if (!saved) {
-            return structuredClone(defaultData);
-        }
-
-        const parsed = JSON.parse(saved);
-
-        return {
-            business: parsed.business || null,
-            products: Array.isArray(parsed.products) ? parsed.products : [],
-            campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : [],
-            captions: Array.isArray(parsed.captions) ? parsed.captions : []
-        };
-
-    } catch (error) {
-        console.error("Unable to load saved data:", error);
-        return structuredClone(defaultData);
-    }
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? { ...defaultData, ...JSON.parse(saved) } : structuredClone(defaultData);
+  } catch (error) {
+    console.warn("Could not load saved workspace.", error);
+    return structuredClone(defaultData);
+  }
 }
-
 
 function saveData() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    showToast("Unable to save. Browser storage may be full.");
+    return false;
+  }
+}
+
+// ==========================================
+// SMALL HELPERS
+// ==========================================
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+function formatCurrency(value) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  }).format(Number(value) || 0);
+}
+
+let toastTimer;
+
+function showToast(message) {
+  const toast = $("toast");
+  $("toastMessage").textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
+
+const pageNames = {
+  home: "Home",
+  dashboard: "Dashboard",
+  business: "Business Profile",
+  products: "Products & Services",
+  generator: "AI Content Generator",
+  campaigns: "Campaign Planner",
+  customers: "Customer Groups",
+  offers: "Offers & Discounts",
+  analytics: "Analytics"
+};
+
+function showPage(pageId) {
+  const page = $(pageId);
+
+  if (!page || !page.classList.contains("page")) return;
+
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  page.classList.add("active");
+
+  document.querySelectorAll(".nav-link").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === pageId);
+  });
+
+  $("pageTitle").textContent = pageNames[pageId] || "Home";
+
+  $("sidebar").classList.remove("open");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  if (pageId === "dashboard" || pageId === "analytics") {
+    updateDashboard();
+  }
+}
+
+document.addEventListener("click", event => {
+  const navigationButton = event.target.closest("[data-page]");
+
+  if (navigationButton) {
+    event.preventDefault();
+    showPage(navigationButton.dataset.page);
+  }
+});
+
+$("mobileMenu").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+});
+
+document.addEventListener("click", event => {
+  const sidebar = $("sidebar");
+  const menu = $("mobileMenu");
+
+  if (
+    window.innerWidth <= 850 &&
+    sidebar.classList.contains("open") &&
+    !sidebar.contains(event.target) &&
+    !menu.contains(event.target)
+  ) {
+    sidebar.classList.remove("open");
+  }
+});
+
+// ==========================================
+// BUSINESS PROFILE
+// ==========================================
+
+function loadBusinessProfile() {
+  const business = data.business || {};
+
+  $("businessName").value = business.name || "";
+  $("businessCategory").value = business.category || "";
+  $("businessLocation").value = business.location || "";
+  $("businessDescription").value = business.description || "";
+  $("businessAudience").value = business.audience || "";
+  $("businessEmail").value = business.email || "";
+
+  updateBusinessPreview();
+}
+
+function updateBusinessPreview() {
+  const name = $("businessName").value.trim();
+  const category = $("businessCategory").value;
+  const description = $("businessDescription").value.trim();
+  const location = $("businessLocation").value.trim();
+
+  $("previewName").textContent = name || "Your business name";
+  $("previewCategory").textContent = category || "Your category will appear here";
+  $("previewDescription").textContent =
+    description || "Add a short description to introduce your business to your audience.";
+  $("previewLocation").textContent = location || "Your location";
+}
+
+[
+  "businessName",
+  "businessCategory",
+  "businessLocation",
+  "businessDescription"
+].forEach(id => {
+  $(id).addEventListener("input", updateBusinessPreview);
+});
+
+$("businessForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  data.business = {
+    name: $("businessName").value.trim(),
+    category: $("businessCategory").value,
+    location: $("businessLocation").value.trim(),
+    description: $("businessDescription").value.trim(),
+    audience: $("businessAudience").value.trim(),
+    email: $("businessEmail").value.trim()
+  };
+
+  if (saveData()) {
+    showToast("Business profile saved successfully!");
+  }
+});
+
+// ==========================================
+// PRODUCTS AND SERVICES
+// ==========================================
+
+$("showProductForm").addEventListener("click", () => {
+  $("productForm").classList.remove("hidden");
+  $("productName").focus();
+});
+
+$("cancelProduct").addEventListener("click", () => {
+  $("productForm").reset();
+  $("productForm").classList.add("hidden");
+});
+
+$("productForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const product = {
+    id: Date.now(),
+    name: $("productName").value.trim(),
+    price: Number($("productPrice").value),
+    description: $("productDescription").value.trim()
+  };
+
+  if (!product.name || product.price < 0 || !Number.isFinite(product.price)) {
+    showToast("Please enter valid product details.");
+    return;
+  }
+
+  data.products.push(product);
+
+  if (saveData()) {
+    $("productForm").reset();
+    $("productForm").classList.add("hidden");
+    renderProducts();
+    updateDashboard();
+    showToast("Product added successfully!");
+  }
+});
+
+function renderProducts() {
+  const container = $("productList");
+
+  if (!data.products.length) {
+    container.innerHTML = '<div class="empty-state">Your catalogue is empty. Add your first product or service.</div>';
+    return;
+  }
+
+  container.innerHTML = data.products.map(product => `
+    <article class="product-card">
+      <div class="product-art"><i class="fa-solid fa-box-open"></i></div>
+      <span class="soft-label">YOUR CATALOGUE</span>
+      <h3>${escapeHTML(product.name)}</h3>
+      <p>${escapeHTML(product.description || "No description added yet.")}</p>
+      <div class="product-price">${formatCurrency(product.price)}</div>
+      <button class="delete-button" data-delete-product="${product.id}">
+        <i class="fa-solid fa-trash"></i> Remove
+      </button>
+    </article>
+  `).join("");
+}
+
+$("productList").addEventListener("click", event => {
+  const button = event.target.closest("[data-delete-product]");
+  if (!button) return;
+
+  const id = Number(button.dataset.deleteProduct);
+  data.products = data.products.filter(product => product.id !== id);
+
+  if (saveData()) {
+    renderProducts();
+    updateDashboard();
+    showToast("Product removed.");
+  }
+});
+
+// ==========================================
+// AI CONTENT GENERATOR - DEMO VERSION
+// ==========================================
+
+function generateContent(topic, type, tone, platform, details) {
+  const businessName = data.business.name || "our business";
+  const category = data.business.category || "our products and services";
+
+  const openings = {
+    Friendly: "Hey everyone! 👋",
+    Professional: "Discover something special with us.",
+    Exciting: "Something exciting is waiting for you! ✨",
+    Creative: "A little inspiration can make your day brighter! 🌟"
+  };
+
+  const callsToAction = {
+    Instagram: "Follow us and share this post with someone who would love it!",
+    Facebook: "Like, comment and share this with your friends!",
+    WhatsApp: "Message us today to know more!",
+    General: "Get in touch with us to learn more!"
+  };
+
+  const intro = openings[tone] || openings.Friendly;
+  const extra = details ? `\n\n${details}` : "";
+
+  if (type === "Product description") {
+    return `${topic}\n\nDiscover ${topic.toLowerCase()} at ${businessName}. We are passionate about ${category.toLowerCase()} and making every customer experience special.${extra}\n\nContact us to learn more.`;
+  }
+
+  if (type === "Campaign idea") {
+    return `CAMPAIGN IDEA: ${topic}\n\nObjective: Create awareness and encourage customers to explore ${businessName}.\n\nSuggested activities:\n• Share engaging social media posts.\n• Highlight a product or service.\n• Encourage customers to share their experience.\n• Review feedback after the campaign.\n\nSuggested channel: ${platform}.${extra}`;
+  }
+
+  if (type === "Promotional message") {
+    return `${intro}\n\nLooking for something special? Explore ${topic} with ${businessName}!\n\n${extra ? extra + "\n\n" : ""}${callsToAction[platform]}\n\nThank you for supporting our business! 💜`;
+  }
+
+  return `${intro}\n\nLooking for ${topic}? We've got something special for you at ${businessName}! 💜\n\nWe believe in bringing you quality and a great experience. Explore our ${category.toLowerCase()} and discover what makes us special.${extra}\n\n${callsToAction[platform]}\n\n#SmallBusiness #SupportLocal #${topic.replace(/[^a-zA-Z0-9]/g, "")}`;
+}
+
+$("contentForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const topic = $("contentTopic").value.trim();
+
+  if (!topic) {
+    showToast("Please enter what you want to promote.");
+    return;
+  }
+
+  const type = $("contentType").value;
+  const tone = $("contentTone").value;
+  const platform = $("contentPlatform").value;
+  const details = $("contentDetails").value.trim();
+
+  const output = generateContent(topic, type, tone, platform, details);
+
+  $("contentOutput").innerHTML = "";
+
+  const result = document.createElement("div");
+  result.className = "generated-copy";
+
+  const heading = document.createElement("strong");
+  heading.textContent = `${type.toUpperCase()} • ${platform.toUpperCase()}`;
+
+  const content = document.createElement("div");
+  content.textContent = output;
+
+  result.append(heading, content);
+  $("contentOutput").appendChild(result);
+
+  $("outputStatus").textContent = "DRAFT READY";
+  $("copyContent").classList.remove("hidden");
+
+  data.contentCount += 1;
+  saveData();
+  updateDashboard();
+
+  showToast("Your content draft is ready!");
+});
+
+$("copyContent").addEventListener("click", async () => {
+  const content = $("contentOutput").querySelector(".generated-copy");
+
+  if (!content) return;
+
+  const text = content.innerText;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Content copied to clipboard!");
+  } catch (error) {
+    const temporary = document.createElement("textarea");
+    temporary.value = text;
+    document.body.appendChild(temporary);
+    temporary.select();
+
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-        return true;
-
-    } catch (error) {
-        console.error("Unable to save data:", error);
-        alert("Storage error. Please check your browser storage.");
-        return false;
-    }
-}
-
-
-// ========================================
-// 2. SAFE DISPLAY FUNCTION
-// ========================================
-
-function createTextElement(tag, text, className) {
-    const element = document.createElement(tag);
-    element.textContent = String(text);
-
-    if (className) {
-        element.className = className;
+      document.execCommand("copy");
+      showToast("Content copied to clipboard!");
+    } catch (copyError) {
+      showToast("Copy is unavailable. Please select the text manually.");
     }
 
-    return element;
-}
+    temporary.remove();
+  }
+});
 
+// ==========================================
+// CAMPAIGN PLANNER
+// ==========================================
 
-// ========================================
-// 3. BUSINESS PROFILE
-// ========================================
+$("campaignForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-function saveBusiness() {
+  const campaign = {
+    id: Date.now(),
+    name: $("campaignName").value.trim(),
+    channel: $("campaignChannel").value,
+    date: $("campaignDate").value,
+    goal: $("campaignGoal").value.trim()
+  };
 
-    const name = document.getElementById("businessName").value.trim();
-    const type = document.getElementById("businessType").value;
-    const product = document.getElementById("product").value.trim();
-    const audience = document.getElementById("businessAudience").value.trim();
+  if (!campaign.name) {
+    showToast("Please enter a campaign name.");
+    return;
+  }
 
-    const message = document.getElementById("profileMessage");
+  data.campaigns.push(campaign);
 
-    if (!name || !type || !product) {
-        message.textContent = "Please fill in all required fields.";
-        message.style.color = "#c0392b";
-        return;
-    }
-
-    appData.business = {
-        name: name,
-        type: type,
-        product: product,
-        audience: audience
-    };
-
-    if (!saveData()) {
-        return;
-    }
-
-    message.textContent = "Business profile saved successfully!";
-    message.style.color = "#087f73";
-
-    displayBusiness();
+  if (saveData()) {
+    $("campaignForm").reset();
+    renderCampaigns();
     updateDashboard();
+    showToast("Campaign added successfully!");
+  }
+});
+
+function renderCampaigns() {
+  const container = $("campaignList");
+
+  if (!data.campaigns.length) {
+    container.innerHTML = '<div class="empty-state">No campaigns planned yet. Add your first campaign above.</div>';
+    return;
+  }
+
+  container.innerHTML = data.campaigns.map(campaign => `
+    <article class="campaign-card">
+      <div class="campaign-icon"><i class="fa-solid fa-bullhorn"></i></div>
+      <div class="campaign-info">
+        <h3>${escapeHTML(campaign.name)}</h3>
+        <p>${escapeHTML(campaign.channel)} · ${escapeHTML(campaign.goal || "Marketing campaign")}</p>
+      </div>
+      <span class="campaign-date">${campaign.date ? escapeHTML(campaign.date) : "Date not set"}</span>
+      <button class="delete-button" data-delete-campaign="${campaign.id}">Remove</button>
+    </article>
+  `).join("");
 }
 
+$("campaignList").addEventListener("click", event => {
+  const button = event.target.closest("[data-delete-campaign]");
+  if (!button) return;
 
-function displayBusiness() {
+  const id = Number(button.dataset.deleteCampaign);
+  data.campaigns = data.campaigns.filter(campaign => campaign.id !== id);
 
-    const result = document.getElementById("profileResult");
-
-    if (!result) return;
-
-    result.replaceChildren();
-
-    if (!appData.business) {
-        result.hidden = true;
-        return;
-    }
-
-    const title = createTextElement("h3", "Saved Business Profile");
-    const name = createTextElement("p", "Business Name: " + appData.business.name);
-    const type = createTextElement("p", "Business Type: " + appData.business.type);
-    const product = createTextElement("p", "Products: " + appData.business.product);
-    const audience = createTextElement("p", "Target Audience: " + (appData.business.audience || "Not specified"));
-
-    result.append(title, name, type, product, audience);
-    result.hidden = false;
-
-    document.getElementById("businessName").value = appData.business.name;
-    document.getElementById("businessType").value = appData.business.type;
-    document.getElementById("product").value = appData.business.product;
-    document.getElementById("businessAudience").value = appData.business.audience || "";
-}
-
-
-// ========================================
-// 4. PRODUCT MANAGEMENT
-// ========================================
-
-function addProduct() {
-
-    const name = document.getElementById("productName").value.trim();
-    const price = document.getElementById("productPrice").value;
-    const message = document.getElementById("productMessage");
-
-    if (!name || price === "" || !Number.isFinite(Number(price)) || Number(price) < 0) {
-        message.textContent = "Enter a valid product name and price.";
-        message.style.color = "#c0392b";
-        return;
-    }
-
-    appData.products.push({
-        id: Date.now() + Math.random(),
-        name: name,
-        price: Number(price)
-    });
-
-    if (!saveData()) return;
-
-    document.getElementById("productName").value = "";
-    document.getElementById("productPrice").value = "";
-
-    message.textContent = "Product added successfully!";
-    message.style.color = "#087f73";
-
-    displayProducts();
+  if (saveData()) {
+    renderCampaigns();
     updateDashboard();
-}
+    showToast("Campaign removed.");
+  }
+});
 
+// ==========================================
+// OFFERS AND DISCOUNTS
+// ==========================================
 
-function displayProducts() {
+$("offerForm").addEventListener("submit", event => {
+  event.preventDefault();
 
-    const list = document.getElementById("productList");
+  const offer = {
+    id: Date.now(),
+    name: $("offerName").value.trim(),
+    discount: Number($("offerDiscount").value),
+    date: $("offerDate").value,
+    code: $("offerCode").value.trim(),
+    details: $("offerDetails").value.trim()
+  };
 
-    list.replaceChildren();
+  if (
+    !offer.name ||
+    !Number.isFinite(offer.discount) ||
+    offer.discount < 1 ||
+    offer.discount > 100
+  ) {
+    showToast("Enter a valid offer and discount between 1 and 100.");
+    return;
+  }
 
-    if (appData.products.length === 0) {
-        list.textContent = "No products added yet.";
-        return;
-    }
+  data.offers.push(offer);
 
-    appData.products.forEach(function(item) {
-
-        const card = document.createElement("div");
-        card.className = "list-item";
-
-        card.append(
-            createTextElement("strong", item.name),
-            createTextElement("p", "Price: ₹" + item.price.toFixed(2))
-        );
-
-        list.appendChild(card);
-    });
-}
-
-
-// ========================================
-// 5. PROMOTIONAL CAPTION GENERATOR
-// ========================================
-
-function generateCaption() {
-
-    const product = document.getElementById("contentProduct").value.trim();
-    const style = document.getElementById("contentStyle").value;
-    const platform = document.getElementById("contentPlatform").value;
-
-    const result = document.getElementById("captionResult");
-
-    if (!product) {
-        alert("Please enter a product name.");
-        return;
-    }
-
-    const styles = {
-
-        attractive:
-            "Discover our amazing " + product +
-            "! Enjoy great quality and an exciting experience. Visit us today!",
-
-        professional:
-            "Introducing " + product +
-            ". Experience quality, value and reliable service. Contact us today!",
-
-        friendly:
-            "Looking for something special? Try our " + product +
-            "! We would love to serve you. Visit us soon!",
-
-        festive:
-            "Celebrate special moments with our " + product +
-            "! Make your celebrations even more memorable."
-    };
-
-    const caption =
-        styles[style] +
-        "\n\n#ShopLocal #SmallBusiness #MarketMateAI";
-
-    appData.captions.push({
-        product: product,
-        platform: platform,
-        caption: caption,
-        date: new Date().toLocaleDateString()
-    });
-
-    if (!saveData()) return;
-
-    result.replaceChildren();
-
-    result.append(
-        createTextElement("h3", "Your Promotional Caption"),
-        createTextElement("p", caption),
-        createTextElement("p", "Platform: " + platform)
-    );
-
-    const copyButton = document.createElement("button");
-    copyButton.type = "button";
-    copyButton.textContent = "Copy Caption";
-
-    copyButton.addEventListener("click", async function() {
-        try {
-            await navigator.clipboard.writeText(caption);
-            alert("Caption copied successfully!");
-        } catch (error) {
-            alert("Copy unavailable. Please select and copy the caption manually.");
-        }
-    });
-
-    result.appendChild(copyButton);
-    result.hidden = false;
-
+  if (saveData()) {
+    $("offerForm").reset();
+    renderOffers();
     updateDashboard();
+    showToast("Offer created successfully!");
+  }
+});
+
+function renderOffers() {
+  const container = $("offerList");
+
+  if (!data.offers.length) {
+    container.innerHTML = '<div class="empty-state">No offers created yet. Add your first offer above.</div>';
+    return;
+  }
+
+  container.innerHTML = data.offers.map(offer => `
+    <article class="offer-card">
+      <span class="soft-label">PROMOTIONAL OFFER</span>
+      <div class="offer-discount">${escapeHTML(offer.discount)}% OFF</div>
+      <h3>${escapeHTML(offer.name)}</h3>
+      <p>${escapeHTML(offer.details || "A special offer for your customers.")}</p>
+      <p>Valid until: ${offer.date ? escapeHTML(offer.date) : "Not specified"}</p>
+      ${offer.code ? `<span class="offer-code">${escapeHTML(offer.code)}</span>` : ""}
+      <br>
+      <button class="delete-button" data-delete-offer="${offer.id}">
+        <i class="fa-solid fa-trash"></i> Remove
+      </button>
+    </article>
+  `).join("");
 }
 
+$("offerList").addEventListener("click", event => {
+  const button = event.target.closest("[data-delete-offer]");
+  if (!button) return;
 
-// ========================================
-// 6. CAMPAIGN PLANNER
-// ========================================
+  const id = Number(button.dataset.deleteOffer);
+  data.offers = data.offers.filter(offer => offer.id !== id);
 
-function createCampaign() {
-
-    const name = document.getElementById("campaignName").value.trim();
-    const goal = document.getElementById("campaignGoal").value;
-    const platform = document.getElementById("campaignPlatform").value;
-
-    const message = document.getElementById("campaignMessage");
-
-    if (!name) {
-        message.textContent = "Please enter a campaign name.";
-        message.style.color = "#c0392b";
-        return;
-    }
-
-    appData.campaigns.push({
-        name: name,
-        goal: goal,
-        platform: platform,
-        date: new Date().toLocaleDateString()
-    });
-
-    if (!saveData()) return;
-
-    document.getElementById("campaignName").value = "";
-
-    message.textContent = "Campaign created successfully!";
-    message.style.color = "#087f73";
-
-    displayCampaigns();
+  if (saveData()) {
+    renderOffers();
     updateDashboard();
-}
+    showToast("Offer removed.");
+  }
+});
 
-
-function displayCampaigns() {
-
-    const list = document.getElementById("campaignList");
-
-    list.replaceChildren();
-
-    if (appData.campaigns.length === 0) {
-        list.textContent = "No campaigns created yet.";
-        return;
-    }
-
-    appData.campaigns.forEach(function(campaign) {
-
-        const card = document.createElement("div");
-        card.className = "list-item";
-
-        card.append(
-            createTextElement("strong", campaign.name),
-            createTextElement("p", "Goal: " + campaign.goal),
-            createTextElement("p", "Platform: " + campaign.platform),
-            createTextElement("small", "Created: " + campaign.date)
-        );
-
-        list.appendChild(card);
-    });
-}
-
-
-// ========================================
-// 7. DASHBOARD AND ANALYTICS
-// ========================================
+// ==========================================
+// DASHBOARD AND ANALYTICS
+// ==========================================
 
 function updateDashboard() {
+  $("statProducts").textContent = data.products.length;
+  $("statCampaigns").textContent = data.campaigns.length;
+  $("statOffers").textContent = data.offers.length;
+  $("statGroups").textContent = "3";
 
-    document.getElementById("businessStatus").textContent =
-        appData.business ? "Completed" : "Not Added";
+  $("analyticsContent").textContent = data.contentCount;
+  $("analyticsCampaigns").textContent = data.campaigns.length;
+  $("analyticsOffers").textContent = data.offers.length;
 
-    document.getElementById("productCount").textContent =
-        appData.products.length;
+  const recent = $("recentCampaigns");
 
-    document.getElementById("campaignCount").textContent =
-        appData.campaigns.length;
+  if (!data.campaigns.length) {
+    recent.className = "empty-state";
+    recent.textContent = "No campaigns yet. Create your first campaign to see it here.";
+    return;
+  }
 
-    document.getElementById("captionCount").textContent =
-        appData.captions.length;
+  recent.className = "campaign-list";
 
-    document.getElementById("analyticsProducts").textContent =
-        appData.products.length;
-
-    document.getElementById("analyticsCampaigns").textContent =
-        appData.campaigns.length;
-
-    document.getElementById("analyticsCaptions").textContent =
-        appData.captions.length;
-
-    const improvement = document.getElementById("improvementMessage");
-
-    if (appData.campaigns.length === 0) {
-        improvement.textContent =
-            "Start by creating a marketing campaign for your business.";
-
-    } else if (appData.products.length === 0) {
-        improvement.textContent =
-            "Add your products to organize your marketing activities.";
-
-    } else {
-        improvement.textContent =
-            "Your prototype contains " + appData.products.length +
-            " products, " + appData.campaigns.length +
-            " campaigns and " + appData.captions.length +
-            " generated captions. Add actual campaign performance data to evaluate results.";
-    }
+  recent.innerHTML = data.campaigns
+    .slice(-3)
+    .reverse()
+    .map(campaign => `
+      <article class="campaign-card">
+        <div class="campaign-icon"><i class="fa-solid fa-bullhorn"></i></div>
+        <div class="campaign-info">
+          <h3>${escapeHTML(campaign.name)}</h3>
+          <p>${escapeHTML(campaign.channel)}</p>
+        </div>
+        <span class="soft-label">PLANNED</span>
+      </article>
+    `).join("");
 }
 
+// ==========================================
+// INITIALISE THE APPLICATION
+// ==========================================
 
-// ========================================
-// 8. INITIALIZE WEBSITE
-// ========================================
+function initialiseApp() {
+  loadBusinessProfile();
+  renderProducts();
+  renderCampaigns();
+  renderOffers();
+  updateDashboard();
 
-document.addEventListener("DOMContentLoaded", function() {
+  // Default page
+  showPage("home");
 
-    console.log("MarketMate AI loaded successfully.");
+  console.log("MarketMate AI is ready!");
+}
 
-    // Connect buttons
-    document.getElementById("saveProfileBtn")
-        .addEventListener("click", saveBusiness);
-
-    document.getElementById("addProductBtn")
-        .addEventListener("click", addProduct);
-
-    document.getElementById("generateCaptionBtn")
-        .addEventListener("click", generateCaption);
-
-    document.getElementById("createCampaignBtn")
-        .addEventListener("click", createCampaign);
-
-    // Display saved information
-    displayBusiness();
-    displayProducts();
-    displayCampaigns();
-    updateDashboard();
-
-});
+document.addEventListener("DOMContentLoaded", initialiseApp);

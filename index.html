@@ -1,355 +1,210 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MarketMate AI - Smart Marketing Assistant for Small Businesses">
-    <title>MarketMate AI | Smart Marketing Assistant</title>
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MarketMate AI - Your smart marketing assistant for small businesses.">
+  <title>MarketMate AI | Smart Marketing Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div class="app-shell">
 
-<header class="top-header">
-    <div class="brand">
-        <span class="brand-icon">M</span>
-        <div>
-            <h2>MarketMate <span>AI</span></h2>
-            <p>Smart Marketing Assistant</p>
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand" data-page="home">
+        <span class="brand-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+        <span>MarketMate<span class="brand-ai"> AI</span></span>
+      </a>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="home"><i class="fa-solid fa-house"></i> Home</button>
+        <button class="nav-link" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</button>
+        <button class="nav-link" data-page="business"><i class="fa-solid fa-store"></i> Business Profile</button>
+        <button class="nav-link" data-page="products"><i class="fa-solid fa-box"></i> Products & Services</button>
+        <button class="nav-link" data-page="generator"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Content Generator</button>
+        <button class="nav-link" data-page="campaigns"><i class="fa-solid fa-bullhorn"></i> Campaign Planner</button>
+        <button class="nav-link" data-page="customers"><i class="fa-solid fa-users"></i> Customer Groups</button>
+        <button class="nav-link" data-page="offers"><i class="fa-solid fa-tags"></i> Offers & Discounts</button>
+        <button class="nav-link" data-page="analytics"><i class="fa-solid fa-chart-line"></i> Analytics</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i class="fa-solid fa-headset"></i></div>
+          <strong>Need a hand?</strong>
+          <p>Make marketing simpler with MarketMate AI.</p>
+          <button class="help-button" data-page="generator">Explore AI tools <i class="fa-solid fa-arrow-right"></i></button>
         </div>
-    </div>
-
-    <div class="header-label">Business Growth Platform</div>
-</header>
-
-<div class="app-layout">
-
-    <aside class="sidebar">
-        <h3>MAIN MENU</h3>
-
-        <a href="#dashboard">⌂ Dashboard</a>
-        <a href="#business">▣ Business Profile</a>
-        <a href="#products">▤ Products & Services</a>
-        <a href="#generator">✦ AI Content Generator</a>
-        <a href="#campaigns">◈ Campaign Planner</a>
-        <a href="#customers">♧ Customer Groups</a>
-        <a href="#offers">％ Offers & Discounts</a>
-        <a href="#analytics">▥ Analytics</a>
+        <div class="profile-mini">
+          <div class="avatar">MM</div>
+          <div><strong>My Business</strong><small>Free workspace</small></div>
+          <i class="fa-solid fa-ellipsis"></i>
+        </div>
+      </div>
     </aside>
 
-    <main class="main-content">
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><strong id="pageTitle">Home</strong></div>
+        <div class="topbar-actions">
+          <span class="status-pill"><span class="status-dot"></span> All systems ready</span>
+          <button class="icon-button" aria-label="Notifications"><i class="fa-regular fa-bell"></i></button>
+          <div class="top-avatar">MM</div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- HOME -->
+        <section class="page active" id="home">
+          <div class="hero">
+            <div class="hero-content">
+              <div class="eyebrow"><i class="fa-solid fa-sparkles"></i> YOUR SMART MARKETING PARTNER</div>
+              <h1>Make your business<br>the <span>talk of the town.</span></h1>
+              <p>Meet your AI-powered marketing assistant. Create content, plan campaigns and grow your small business — all in one place.</p>
+              <div class="hero-actions">
+                <button class="btn btn-white" data-page="generator">Create with AI <i class="fa-solid fa-arrow-right"></i></button>
+                <button class="btn btn-glass" data-page="dashboard">Explore dashboard</button>
+              </div>
+              <div class="hero-proof"><i class="fa-solid fa-circle-check"></i> Simple tools. Smarter marketing. Bigger possibilities.</div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="art-glow"></div>
+              <div class="floating-card card-top"><i class="fa-solid fa-arrow-trend-up"></i><span><b>Growth mindset</b><small>Every day counts</small></span></div>
+              <div class="main-art-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div class="floating-card card-bottom"><i class="fa-solid fa-bullhorn"></i><span><b>Ready to promote?</b><small>Your next idea starts here</small></span></div>
+              <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow light-eyebrow">YOUR MARKETING TOOLKIT</span><h2>Everything you need to grow</h2><p>Powerful tools made simple for small businesses.</p></div>
+            <button class="text-button" data-page="dashboard">View dashboard <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-purple" data-page="generator"><div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><span class="feature-tag">AI POWERED</span><h3>AI Content Generator</h3><p>Create engaging captions and promotional ideas for your business.</p><span class="feature-link">Create content <i class="fa-solid fa-arrow-right"></i></span></article>
+            <article class="feature-card feature-blue" data-page="campaigns"><div class="feature-icon"><i class="fa-solid fa-bullhorn"></i></div><h3>Campaign Planner</h3><p>Organise your marketing activities and keep your campaigns on track.</p><span class="feature-link">Plan campaigns <i class="fa-solid fa-arrow-right"></i></span></article>
+            <article class="feature-card feature-orange" data-page="customers"><div class="feature-icon"><i class="fa-solid fa-users"></i></div><h3>Customer Groups</h3><p>Understand different customer groups and plan relevant promotions.</p><span class="feature-link">Explore groups <i class="fa-solid fa-arrow-right"></i></span></article>
+            <article class="feature-card feature-green" data-page="analytics"><div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Marketing Analytics</h3><p>View sample marketing insights and discover opportunities to improve.</p><span class="feature-link">View insights <i class="fa-solid fa-arrow-right"></i></span></article>
+          </div>
+
+          <div class="home-bottom">
+            <div class="promo-panel">
+              <div><span class="eyebrow light-eyebrow">A GREAT PLACE TO START</span><h2>Give your business<br>a marketing makeover.</h2><p>Set up your business profile to make your marketing ideas more relevant.</p><button class="btn btn-primary" data-page="business">Set up my business <i class="fa-solid fa-arrow-right"></i></button></div>
+              <div class="promo-graphic"><i class="fa-solid fa-store"></i><span class="promo-star">✦</span></div>
+            </div>
+            <div class="quick-tip"><div class="tip-icon"><i class="fa-regular fa-lightbulb"></i></div><div><strong>Marketing tip of the day</strong><p>Share useful content consistently. A helpful post can build trust before it makes a sale.</p></div></div>
+          </div>
+        </section>
 
         <!-- DASHBOARD -->
-        <section id="dashboard">
-            <div class="welcome">
-                <div>
-                    <p class="eyebrow">YOUR BUSINESS ASSISTANT</p>
-                    <h1>Welcome to MarketMate AI</h1>
-                    <p>Grow your business with smarter marketing.</p>
-                </div>
-                <span class="welcome-icon">✦</span>
-            </div>
-
-            <h2 class="section-heading">Business Overview</h2>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span>Business Profile</span>
-                    <h2 id="businessStatus">Not Added</h2>
-                    <small>Your business information</small>
-                </div>
-
-                <div class="stat-card">
-                    <span>Total Products</span>
-                    <h2 id="productCount">0</h2>
-                    <small>Products registered</small>
-                </div>
-
-                <div class="stat-card">
-                    <span>Campaigns</span>
-                    <h2 id="campaignCount">0</h2>
-                    <small>Campaigns created</small>
-                </div>
-
-                <div class="stat-card">
-                    <span>Generated Captions</span>
-                    <h2 id="captionCount">0</h2>
-                    <small>Promotional captions</small>
-                </div>
-            </div>
-
-            <div class="info-panel">
-                <h3>What can MarketMate AI do?</h3>
-                <p>
-                    Create promotional content, plan campaigns,
-                    understand customers and improve your marketing
-                    performance from one platform.
-                </p>
-            </div>
+        <section class="page" id="dashboard">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">OVERVIEW</span><h1>Your business at a glance</h1><p>A simple snapshot of your marketing workspace.</p></div><button class="btn btn-primary" data-page="generator"><i class="fa-solid fa-plus"></i> Create content</button></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-top"><span>Products listed</span><i class="fa-solid fa-box purple-text"></i></div><strong id="statProducts">0</strong><small class="stat-note">In your catalogue</small></div>
+            <div class="stat-card"><div class="stat-top"><span>Campaigns planned</span><i class="fa-solid fa-bullhorn blue-text"></i></div><strong id="statCampaigns">0</strong><small class="stat-note">Across your workspace</small></div>
+            <div class="stat-card"><div class="stat-top"><span>Offers created</span><i class="fa-solid fa-tags orange-text"></i></div><strong id="statOffers">0</strong><small class="stat-note">Promotional offers</small></div>
+            <div class="stat-card"><div class="stat-top"><span>Customer groups</span><i class="fa-solid fa-users green-text"></i></div><strong id="statGroups">3</strong><small class="stat-note">Suggested segments</small></div>
+          </div>
+          <div class="dashboard-grid">
+            <div class="panel chart-panel"><div class="panel-heading"><div><h3>Marketing activity</h3><p>Illustrative weekly activity</p></div><span class="soft-label">Sample data</span></div><div class="chart-legend"><span><i class="legend-dot purple-bg"></i> Content activity</span><span><i class="legend-dot blue-bg"></i> Campaign activity</span></div><div class="bar-chart"><div class="chart-y"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><div class="chart-bars"><div class="bar-pair"><div class="bar purple-bar" style="height:65%"></div><div class="bar blue-bar" style="height:42%"></div><small>Mon</small></div><div class="bar-pair"><div class="bar purple-bar" style="height:80%"></div><div class="bar blue-bar" style="height:55%"></div><small>Tue</small></div><div class="bar-pair"><div class="bar purple-bar" style="height:50%"></div><div class="bar blue-bar" style="height:70%"></div><small>Wed</small></div><div class="bar-pair"><div class="bar purple-bar" style="height:90%"></div><div class="bar blue-bar" style="height:62%"></div><small>Thu</small></div><div class="bar-pair"><div class="bar purple-bar" style="height:72%"></div><div class="bar blue-bar" style="height:85%"></div><small>Fri</small></div><div class="bar-pair"><div class="bar purple-bar" style="height:95%"></div><div class="bar blue-bar" style="height:75%"></div><small>Sat</small></div><div class="bar-pair"><div class="bar purple-bar" style="height:60%"></div><div class="bar blue-bar" style="height:48%"></div><small>Sun</small></div></div></div></div>
+            <div class="panel insight-panel"><div class="panel-heading"><div><h3>Smart suggestions</h3><p>Ideas to improve your marketing</p></div><i class="fa-solid fa-sparkles purple-text"></i></div><div class="insight-item"><span class="insight-number">01</span><div><strong>Complete your profile</strong><p>Add your business details to personalise your content.</p><button class="inline-link" data-page="business">Update profile</button></div></div><div class="insight-item"><span class="insight-number">02</span><div><strong>Try a promotional post</strong><p>Use the AI content tool to draft a fresh social post.</p><button class="inline-link" data-page="generator">Create a post</button></div></div><div class="insight-item"><span class="insight-number">03</span><div><strong>Plan your next campaign</strong><p>Set a goal and organise your next promotion.</p><button class="inline-link" data-page="campaigns">Plan now</button></div></div></div>
+          </div>
+          <div class="panel"><div class="panel-heading"><div><h3>Recent campaigns</h3><p>Your latest planned activities</p></div><button class="text-button" data-page="campaigns">View all</button></div><div id="recentCampaigns" class="empty-state">No campaigns yet. Create your first campaign to see it here.</div></div>
         </section>
 
         <!-- BUSINESS PROFILE -->
-        <section id="business" class="content-section">
-            <h2 class="section-heading">Business Profile</h2>
-            <p class="section-description">
-                Enter your business information to get started.
-            </p>
-
-            <div class="form-card">
-                <label for="businessName">Business Name</label>
-                <input id="businessName" type="text"
-                       placeholder="Example: AR Bakery">
-
-                <label for="businessType">Business Type</label>
-                <select id="businessType">
-                    <option value="">Select business type</option>
-                    <option>Bakery</option>
-                    <option>Restaurant</option>
-                    <option>Clothing Store</option>
-                    <option>Grocery Store</option>
-                    <option>Electronics Shop</option>
-                    <option>Café</option>
-                    <option>Home-based Business</option>
-                    <option>Other</option>
-                </select>
-
-                <label for="product">Main Products or Services</label>
-                <textarea id="product"
-                          placeholder="Example: Cakes, breads, pastries"></textarea>
-
-                <label for="businessAudience">Target Audience</label>
-                <input id="businessAudience" type="text"
-                       placeholder="Example: Students, families">
-
-                <button type="button" id="saveProfileBtn">
-                    Save Business Profile
-                </button>
-
-                <p id="profileMessage" class="message"
-                   aria-live="polite"></p>
-
-                <div id="profileResult" class="result-card" hidden></div>
-            </div>
+        <section class="page" id="business">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">YOUR FOUNDATION</span><h1>Business profile</h1><p>Tell us about your business to personalise your marketing workspace.</p></div></div>
+          <div class="form-layout">
+            <form class="panel form-panel" id="businessForm">
+              <div class="panel-heading"><div><h3>Business information</h3><p>Fields marked with * are required.</p></div><i class="fa-solid fa-store purple-text"></i></div>
+              <label>Business name *<input id="businessName" required placeholder="e.g. The Daily Brew"></label>
+              <div class="two-fields"><label>Business category *<select id="businessCategory" required><option value="">Choose category</option><option>Food & Beverage</option><option>Fashion & Clothing</option><option>Beauty & Wellness</option><option>Retail</option><option>Education</option><option>Home Services</option><option>Other</option></select></label><label>Location<input id="businessLocation" placeholder="City or area"></label></div>
+              <label>Business description<textarea id="businessDescription" rows="4" placeholder="Describe what your business offers..."></textarea></label>
+              <div class="two-fields"><label>Target audience<input id="businessAudience" placeholder="e.g. Students and families"></label><label>Contact email<input id="businessEmail" type="email" placeholder="you@example.com"></label></div>
+              <button class="btn btn-primary" type="submit"><i class="fa-solid fa-floppy-disk"></i> Save business profile</button>
+            </form>
+            <aside class="panel profile-preview"><div class="preview-art"><i class="fa-solid fa-store"></i></div><span class="eyebrow light-eyebrow">PROFILE PREVIEW</span><h3 id="previewName">Your business name</h3><p id="previewCategory">Your category will appear here</p><div class="preview-divider"></div><p id="previewDescription">Add a short description to introduce your business to your audience.</p><div class="preview-location"><i class="fa-solid fa-location-dot"></i><span id="previewLocation">Your location</span></div><span class="soft-label">Your local preview</span></aside>
+          </div>
         </section>
 
         <!-- PRODUCTS -->
-        <section id="products" class="content-section">
-            <h2 class="section-heading">Products & Services</h2>
-            <p class="section-description">
-                Add products offered by your business.
-            </p>
-
-            <div class="form-card">
-                <label for="productName">Product Name</label>
-                <input id="productName" type="text"
-                       placeholder="Example: Chocolate Cake">
-
-                <label for="productPrice">Product Price (₹)</label>
-                <input id="productPrice" type="number"
-                       min="0" step="0.01" placeholder="Example: 500">
-
-                <button type="button" id="addProductBtn">
-                    Add Product
-                </button>
-
-                <p id="productMessage" class="message"
-                   aria-live="polite"></p>
-
-                <div id="productList"></div>
-            </div>
+        <section class="page" id="products">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">YOUR CATALOGUE</span><h1>Products & services</h1><p>Keep your business offerings organised in one place.</p></div><button class="btn btn-primary" id="showProductForm"><i class="fa-solid fa-plus"></i> Add product</button></div>
+          <form class="panel add-form hidden" id="productForm"><h3>Add a product or service</h3><div class="two-fields"><label>Name *<input id="productName" required placeholder="Product name"></label><label>Price *<input id="productPrice" required type="number" min="0" step="0.01" placeholder="0.00"></label></div><label>Description<input id="productDescription" placeholder="Short product description"></label><div class="form-actions"><button class="btn btn-primary" type="submit">Save product</button><button class="btn btn-outline" type="button" id="cancelProduct">Cancel</button></div></form>
+          <div class="catalogue-grid" id="productList"><div class="empty-state">Your catalogue is empty. Add your first product or service.</div></div>
         </section>
 
-        <!-- AI CONTENT -->
-        <section id="generator" class="content-section">
-            <h2 class="section-heading">AI Content Generator</h2>
-            <p class="section-description">
-                Create promotional captions for your products.
-            </p>
-
-            <div class="form-card">
-                <label for="contentProduct">Product Name</label>
-                <input id="contentProduct" type="text"
-                       placeholder="Example: Chocolate Cake">
-
-                <label for="contentStyle">Content Style</label>
-                <select id="contentStyle">
-                    <option value="attractive">Attractive</option>
-                    <option value="professional">Professional</option>
-                    <option value="friendly">Friendly</option>
-                    <option value="festive">Festive</option>
-                </select>
-
-                <label for="contentPlatform">Platform</label>
-                <select id="contentPlatform">
-                    <option>Instagram</option>
-                    <option>Facebook</option>
-                    <option>WhatsApp</option>
-                </select>
-
-                <button type="button" id="generateCaptionBtn">
-                    Generate Promotional Caption
-                </button>
-
-                <div id="captionResult" class="result-card"
-                     aria-live="polite" hidden>
-                </div>
-            </div>
+        <!-- GENERATOR -->
+        <section class="page" id="generator">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">CREATE SOMETHING GREAT</span><h1>AI content generator</h1><p>Turn a simple idea into a promotional content draft.</p></div><span class="ai-badge"><i class="fa-solid fa-sparkles"></i> AI STUDIO</span></div>
+          <div class="generator-layout">
+            <form class="panel generator-form" id="contentForm">
+              <div class="panel-heading"><div><h3>Tell us what you need</h3><p>Customise your content draft.</p></div><i class="fa-solid fa-wand-magic-sparkles purple-text"></i></div>
+              <label>What are you promoting? *<input id="contentTopic" required placeholder="e.g. Weekend coffee offer"></label>
+              <div class="two-fields"><label>Content type<select id="contentType"><option>Social media caption</option><option>Promotional message</option><option>Product description</option><option>Campaign idea</option></select></label><label>Tone<select id="contentTone"><option>Friendly</option><option>Professional</option><option>Exciting</option><option>Creative</option></select></label></div>
+              <label>Platform<select id="contentPlatform"><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>General</option></select></label>
+              <label>Extra details<textarea id="contentDetails" rows="3" placeholder="Mention price, offer, special features, or audience..."></textarea></label>
+              <button class="btn btn-primary full-button" type="submit"><i class="fa-solid fa-sparkles"></i> Generate content draft</button>
+              <p class="form-footnote"><i class="fa-solid fa-circle-info"></i> This demo generates sample drafts in your browser. Connect an AI API for live AI responses.</p>
+            </form>
+            <div class="panel output-panel"><div class="panel-heading"><div><h3>Your content preview</h3><p>Your generated draft will appear here.</p></div><span class="output-status" id="outputStatus">WAITING</span></div><div id="contentOutput" class="content-output"><div class="output-placeholder"><div class="placeholder-icon"><i class="fa-solid fa-pen-nib"></i></div><h3>Your next great idea starts here</h3><p>Complete the form and click generate to see your content draft.</p></div></div><button class="btn btn-outline full-button hidden" id="copyContent"><i class="fa-regular fa-copy"></i> Copy content</button></div>
+          </div>
         </section>
 
         <!-- CAMPAIGNS -->
-        <section id="campaigns" class="content-section">
-            <h2 class="section-heading">Campaign Planner</h2>
-            <p class="section-description">
-                Plan promotional activities for your business.
-            </p>
-
-            <div class="form-card">
-                <label for="campaignName">Campaign Name</label>
-                <input id="campaignName" type="text"
-                       placeholder="Example: Weekend Special">
-
-                <label for="campaignGoal">Campaign Goal</label>
-                <select id="campaignGoal">
-                    <option>Increase Sales</option>
-                    <option>Attract New Customers</option>
-                    <option>Promote New Products</option>
-                    <option>Increase Brand Awareness</option>
-                </select>
-
-                <label for="campaignPlatform">Marketing Platform</label>
-                <select id="campaignPlatform">
-                    <option>Instagram</option>
-                    <option>Facebook</option>
-                    <option>WhatsApp</option>
-                    <option>Multiple Platforms</option>
-                </select>
-
-                <button type="button" id="createCampaignBtn">
-                    Create Campaign
-                </button>
-
-                <p id="campaignMessage" class="message"
-                   aria-live="polite"></p>
-
-                <div id="campaignList"></div>
-            </div>
+        <section class="page" id="campaigns">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">PLAN YOUR NEXT MOVE</span><h1>Campaign planner</h1><p>Organise promotions and keep your marketing activities on track.</p></div></div>
+          <form class="panel add-form" id="campaignForm"><div class="panel-heading"><div><h3>Create a campaign</h3><p>Give your next marketing idea a plan.</p></div><i class="fa-solid fa-bullhorn purple-text"></i></div><div class="two-fields"><label>Campaign name *<input id="campaignName" required placeholder="e.g. Festive season promotion"></label><label>Marketing channel<select id="campaignChannel"><option>Instagram</option><option>Facebook</option><option>WhatsApp</option><option>Email</option><option>In-store</option></select></label></div><div class="two-fields"><label>Start date<input id="campaignDate" type="date"></label><label>Campaign goal<input id="campaignGoal" placeholder="e.g. Increase awareness"></label></div><button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add campaign</button></form>
+          <div class="section-heading compact-heading"><div><h2>Your campaign board</h2><p>Campaigns created in this browser.</p></div></div><div class="campaign-list" id="campaignList"><div class="empty-state">No campaigns planned yet. Add your first campaign above.</div></div>
         </section>
 
         <!-- CUSTOMERS -->
-        <section id="customers" class="content-section">
-            <h2 class="section-heading">Customer Groups</h2>
-            <p class="section-description">
-                Understand the different audiences your business
-                can target.
-            </p>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>Students</h3>
-                    <p>Promotions for student customers.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Families</h3>
-                    <p>Products and offers for families.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Young Adults</h3>
-                    <p>Trendy products and digital promotions.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Local Customers</h3>
-                    <p>Offers for people in your local area.</p>
-                </div>
-            </div>
-
-            <p class="notice">
-                These are sample audience groups, not predictions
-                based on actual customer data.
-            </p>
+        <section class="page" id="customers">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">KNOW YOUR AUDIENCE</span><h1>Customer groups</h1><p>Think about who your customers are and what they may need.</p></div></div>
+          <div class="notice-box"><i class="fa-solid fa-lightbulb"></i><div><strong>Why group customers?</strong><p>Different audiences may respond to different messages. These example segments can help you plan more relevant communication.</p></div></div>
+          <div class="customer-grid">
+            <article class="customer-card"><div class="customer-icon customer-purple"><i class="fa-solid fa-star"></i></div><span class="soft-label">EXAMPLE SEGMENT</span><h3>Loyal customers</h3><p>People who regularly choose your business. Consider appreciation messages and loyalty rewards.</p><span class="segment-tag">Retention focus</span></article>
+            <article class="customer-card"><div class="customer-icon customer-blue"><i class="fa-solid fa-user-plus"></i></div><span class="soft-label">EXAMPLE SEGMENT</span><h3>New customers</h3><p>People discovering your business. Introduce your products and explain what makes you different.</p><span class="segment-tag">Awareness focus</span></article>
+            <article class="customer-card"><div class="customer-icon customer-orange"><i class="fa-solid fa-heart"></i></div><span class="soft-label">EXAMPLE SEGMENT</span><h3>Interested audience</h3><p>People who have shown interest. Share useful details and clear reasons to take the next step.</p><span class="segment-tag">Engagement focus</span></article>
+          </div>
+          <p class="form-footnote">These are suggested customer segments, not actual customer records or tracked individuals.</p>
         </section>
 
         <!-- OFFERS -->
-        <section id="offers" class="content-section">
-            <h2 class="section-heading">Offers & Discounts</h2>
-            <p class="section-description">
-                Explore sample promotional ideas.
-            </p>
-
-            <div class="feature-grid">
-                <div class="feature-card">
-                    <h3>10% OFF</h3>
-                    <p>Introduce a limited promotional discount.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Buy 1 Get 1</h3>
-                    <p>Encourage customers to try selected products.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Combo Offer</h3>
-                    <p>Combine related products into one offer.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Festival Special</h3>
-                    <p>Create seasonal promotional packages.</p>
-                </div>
-            </div>
+        <section class="page" id="offers">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">MAKE IT SPECIAL</span><h1>Offers & discounts</h1><p>Create simple promotions to support your marketing campaigns.</p></div></div>
+          <form class="panel add-form" id="offerForm"><div class="panel-heading"><div><h3>Create an offer</h3><p>Set up a promotion for your customers.</p></div><i class="fa-solid fa-tags purple-text"></i></div><div class="two-fields"><label>Offer title *<input id="offerName" required placeholder="e.g. Weekend special"></label><label>Discount (%) *<input id="offerDiscount" type="number" required min="1" max="100" placeholder="20"></label></div><div class="two-fields"><label>Valid until<input id="offerDate" type="date"></label><label>Offer code<input id="offerCode" placeholder="e.g. WEEKEND20"></label></div><label>Offer details<input id="offerDetails" placeholder="Describe what the offer includes"></label><button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Create offer</button></form>
+          <div class="section-heading compact-heading"><div><h2>Active offers</h2><p>Your created promotions.</p></div></div><div class="offer-grid" id="offerList"><div class="empty-state">No offers created yet. Add your first offer above.</div></div>
         </section>
 
         <!-- ANALYTICS -->
-        <section id="analytics" class="content-section">
-            <h2 class="section-heading">Marketing Analytics</h2>
-            <p class="section-description">
-                View your prototype activity.
-            </p>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <span>Products Added</span>
-                    <h2 id="analyticsProducts">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <span>Campaigns Created</span>
-                    <h2 id="analyticsCampaigns">0</h2>
-                </div>
-
-                <div class="stat-card">
-                    <span>Captions Generated</span>
-                    <h2 id="analyticsCaptions">0</h2>
-                </div>
-            </div>
-
-            <div class="info-panel">
-                <h3>Marketing Improvement</h3>
-                <p id="improvementMessage">
-                    Add products and create campaigns to begin
-                    tracking your prototype activity.
-                </p>
-            </div>
-
-            <p class="notice">
-                These are local prototype activity statistics.
-                They do not represent actual sales, customer reach
-                or social media engagement.
-            </p>
+        <section class="page" id="analytics">
+          <div class="page-heading"><div><span class="eyebrow light-eyebrow">LEARN AND IMPROVE</span><h1>Marketing analytics</h1><p>Explore illustrative metrics and practical marketing suggestions.</p></div><span class="soft-label">DEMO INSIGHTS</span></div>
+          <div class="stats-grid analytics-stats"><div class="stat-card"><div class="stat-top"><span>Content drafts</span><i class="fa-solid fa-pen purple-text"></i></div><strong id="analyticsContent">0</strong><small class="stat-note">Created in this session</small></div><div class="stat-card"><div class="stat-top"><span>Campaigns</span><i class="fa-solid fa-bullhorn blue-text"></i></div><strong id="analyticsCampaigns">0</strong><small class="stat-note">Added to your planner</small></div><div class="stat-card"><div class="stat-top"><span>Offers</span><i class="fa-solid fa-tag orange-text"></i></div><strong id="analyticsOffers">0</strong><small class="stat-note">Created in your workspace</small></div></div>
+          <div class="dashboard-grid"><div class="panel"><div class="panel-heading"><div><h3>Sample channel mix</h3><p>Illustrative marketing allocation — not measured results.</p></div></div><div class="channel-row"><div class="channel-label"><span><i class="fa-brands fa-instagram"></i> Instagram</span><b>40%</b></div><div class="progress-track"><div class="progress-fill fill-purple" style="width:40%"></div></div></div><div class="channel-row"><div class="channel-label"><span><i class="fa-brands fa-facebook"></i> Facebook</span><b>30%</b></div><div class="progress-track"><div class="progress-fill fill-blue" style="width:30%"></div></div></div><div class="channel-row"><div class="channel-label"><span><i class="fa-brands fa-whatsapp"></i> WhatsApp</span><b>20%</b></div><div class="progress-track"><div class="progress-fill fill-green" style="width:20%"></div></div></div><div class="channel-row"><div class="channel-label"><span><i class="fa-solid fa-envelope"></i> Email</span><b>10%</b></div><div class="progress-track"><div class="progress-fill fill-orange" style="width:10%"></div></div></div></div><div class="panel"><div class="panel-heading"><div><h3>Improvement suggestions</h3><p>Small steps you can take next.</p></div><i class="fa-solid fa-lightbulb orange-text"></i></div><div class="suggestion"><i class="fa-solid fa-check"></i><p>Complete your business profile with a clear description.</p></div><div class="suggestion"><i class="fa-solid fa-check"></i><p>Use consistent branding across your social channels.</p></div><div class="suggestion"><i class="fa-solid fa-check"></i><p>Plan content ahead of important dates and events.</p></div><div class="suggestion"><i class="fa-solid fa-check"></i><p>Review customer feedback to understand what works.</p></div></div></div>
+          <div class="disclaimer"><i class="fa-solid fa-circle-info"></i> This prototype uses sample channel data and locally stored activity. It is not connected to social media accounts or live advertising analytics.</div>
         </section>
 
-        <footer>
-            <h3>MarketMate AI</h3>
-            <p>Smart Marketing Assistant for Small Businesses</p>
-            <p>© 2026 MarketMate AI</p>
-        </footer>
-
+        <footer class="footer"><span>© 2026 MarketMate AI</span><span>Smarter marketing starts here <i class="fa-solid fa-heart purple-text"></i></span></footer>
+      </div>
     </main>
-</div>
+  </div>
 
-<script src="./script.js"></script>
-
+  <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMessage">Saved successfully</span></div>
+  <script src="script.js"></script>
 </body>
 </html>
